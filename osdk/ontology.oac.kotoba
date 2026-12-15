@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3315
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.valuationlossassessment.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3315")
+  (:iri-base "https://itonami.cloud/ns/valuation-loss-assessment#")
+
+  (class :valuation-loss-assessment/AssessmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:valuation-loss-assessment/DomainGovernedArtifact])
+    (:primary-key :valuation-loss-assessment/entityId)
+    (:required [:valuation-loss-assessment/entityId :valuation-loss-assessment/propertyAddress :valuation-loss-assessment/assessmentType :valuation-loss-assessment/estimatedValue :valuation-loss-assessment/lossAmount :valuation-loss-assessment/status])
+    (:invariant "State transitions must follow the defined graph: intake -> advise -> govern -> decide -> (commit | request-approval | hold); no backward tra")
+    (:meaning "State-graph node managing the lifecycle of a valuation assessment from intake through commit or hold."))
+
+  (class :valuation-loss-assessment/PropertyConditionReport
+    (:extends [:kotoba/Resource])
+    (:implements [:valuation-loss-assessment/DomainGovernedArtifact])
+    (:primary-key :valuation-loss-assessment/entityId)
+    (:required [:valuation-loss-assessment/entityId :valuation-loss-assessment/inspectionDate :valuation-loss-assessment/damageSeverity :valuation-loss-assessment/photographCount :valuation-loss-assessment/robotOperatorId :valuation-loss-assessment/isVerified])
+    (:invariant "Hard invariants are always enforced and never overridable; soft invariants may be overridden only with explicit human approval recorded in t")
+    (:meaning "Hard or soft rule enforced by the ValuationAssessmentGovernor to gate assessment outcomes."))
+
+  (class :valuation-loss-assessment/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:valuation-loss-assessment/DomainGovernedArtifact])
+    (:primary-key :valuation-loss-assessment/entityId)
+    (:required [:valuation-loss-assessment/entityId :valuation-loss-assessment/policyName :valuation-loss-assessment/invariantType :valuation-loss-assessment/thresholdValue :valuation-loss-assessment/isActive :valuation-loss-assessment/effectiveFrom])
+    (:invariant "Probe results must be reproducible within measurement tolerance; exit code 2 indicates measurement failure and must not be silently ignored.")
+    (:meaning "Physical-AI measurement probe that captures property condition data via robotics sensors and physics solvers."))
+
+  (class :valuation-loss-assessment/ApprovalRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:valuation-loss-assessment/DomainGovernedArtifact])
+    (:primary-key :valuation-loss-assessment/entityId)
+    (:required [:valuation-loss-assessment/entityId :valuation-loss-assessment/reason :valuation-loss-assessment/requestedBy :valuation-loss-assessment/approvedBy :valuation-loss-assessment/decision :valuation-loss-assessment/requestedAt :valuation-loss-assessment/resolvedAt])
+    (:invariant "No AssessmentRecord may reach the committed state without a resolved ApprovalRequest when the governor has triggered escalation.")
+    (:meaning "Human-in-the-loop interrupt point in the state graph that requires explicit approval before proceeding to commit."))
+
+  (class :valuation-loss-assessment/PracticeEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:valuation-loss-assessment/DomainGovernedArtifact])
+    (:primary-key :valuation-loss-assessment/entityId)
+    (:required [:valuation-loss-assessment/entityId :valuation-loss-assessment/engagementName :valuation-loss-assessment/scopeDescription :valuation-loss-assessment/feeAgreement :valuation-loss-assessment/isActive :valuation-loss-assessment/startedAt])
+    (:invariant "Once an AuditLedgerEntry is marked isImmutable=true, no subsequent mutation is permitted; any correction must be appended as a new entry.")
+    (:meaning "Immutability guarantee for audit entries once written, ensuring tamper-evident record-keeping."))
+
+  (class :valuation-loss-assessment/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:valuation-loss-assessment/DomainGovernedArtifact])
+    (:primary-key :valuation-loss-assessment/entityId)
+    (:required [:valuation-loss-assessment/entityId :valuation-loss-assessment/transition :valuation-loss-assessment/actorId :valuation-loss-assessment/outcome :valuation-loss-assessment/recordedAt :valuation-loss-assessment/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit trail entry recording state transitions and decisions within the ValuationActor graph."))
+
+  (relation :valuation-loss-assessment/engagementHasAssessment
+    (:from :valuation-loss-assessment/PracticeEngagement)
+    (:to :valuation-loss-assessment/AssessmentRecord)
+    (:foreign-key :valuation-loss-assessment/entityId))
+
+  (relation :valuation-loss-assessment/assessmentHasConditionReport
+    (:from :valuation-loss-assessment/AssessmentRecord)
+    (:to :valuation-loss-assessment/PropertyConditionReport)
+    (:foreign-key :valuation-loss-assessment/entityId))
+
+  (relation :valuation-loss-assessment/assessmentRequiresApproval
+    (:from :valuation-loss-assessment/AssessmentRecord)
+    (:to :valuation-loss-assessment/ApprovalRequest)
+    (:foreign-key :valuation-loss-assessment/entityId))
+
+  (relation :valuation-loss-assessment/governorPolicyGovernsAssessment
+    (:from :valuation-loss-assessment/GovernorPolicy)
+    (:to :valuation-loss-assessment/AssessmentRecord)
+    (:foreign-key :valuation-loss-assessment/entityId))
+
+  (relation :valuation-loss-assessment/assessmentHasAuditEntries
+    (:from :valuation-loss-assessment/AssessmentRecord)
+    (:to :valuation-loss-assessment/AuditLedgerEntry)
+    (:foreign-key :valuation-loss-assessment/entityId))
+
+  (action :valuation-loss-assessment/initiate-assessment-intake
+    (:target :valuation-loss-assessment/AssessmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new AssessmentRecord and transitions it to the intake state, triggering the ValuationActor graph entry point."))
+
+  (action :valuation-loss-assessment/submit-condition-report
+    (:target :valuation-loss-assessment/PropertyConditionReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Links a robot-generated PropertyConditionReport to an active AssessmentRecord and advances the workflow to the advise state."))
+
+  (action :valuation-loss-assessment/escalate-for-approval
+    (:target :valuation-loss-assessment/ApprovalRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates an ApprovalRequest when the governor detects a threshold violation or hard invariant breach, pausing the assessment workflow."))
+
+  (action :valuation-loss-assessment/commit-assessment-decision
+    (:target :valuation-loss-assessment/AssessmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes the AssessmentRecord by committing the valuation decision after governor approval, writing an audit ledger entry."))
+
+  (action :valuation-loss-assessment/activate-governor-policy
+    (:target :valuation-loss-assessment/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables a GovernorPolicy for enforcement across all active assessments, setting the effective date and marking it active."))
+
+)
