@@ -1,6 +1,6 @@
-export { ApprovalRequest } from './objects/ApprovalRequest.js';
-export { AssessmentRecord } from './objects/AssessmentRecord.js';
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { GovernorPolicy } from './objects/GovernorPolicy.js';
-export { PracticeEngagement } from './objects/PracticeEngagement.js';
-export { PropertyConditionReport } from './objects/PropertyConditionReport.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco3315ConceptNode } from './objects/Isco3315ConceptNode.js';
+export { Isco3315CrosswalkEdge } from './objects/Isco3315CrosswalkEdge.js';
+export { Isco3315Receipt } from './objects/Isco3315Receipt.js';
+export { Isco3315SchemeEntry } from './objects/Isco3315SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
