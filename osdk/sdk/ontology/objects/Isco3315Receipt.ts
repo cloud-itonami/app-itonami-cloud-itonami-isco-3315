@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssessmentRecord } from './AssessmentRecord.js';
+import type { Isco3315SchemeEntry } from './Isco3315SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PropertyConditionReport {
+export namespace Isco3315Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'damageSeverity'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectionDate'
-    | 'isVerified'
-    | 'photographCount'
-    | 'robotOperatorId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessment: $SingleLinkAccessor<AssessmentRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3315SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace PropertyConditionReport {
     /**
      *   property status: active
      *
-     *   display name: 'DamageSeverity'
-     */
-    readonly damageSeverity: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace PropertyConditionReport {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectionDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhotographCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly photographCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotOperatorId'
+     *   display name: 'RootCid'
      */
-    readonly robotOperatorId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace PropertyConditionReport {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PropertyConditionReport, PropertyConditionReport.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3315Receipt, Isco3315Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PropertyConditionReport.Props = keyof PropertyConditionReport.Props,
-  > = $Osdk.Instance<PropertyConditionReport, OPTIONS, K>;
+    K extends keyof Isco3315Receipt.Props = keyof Isco3315Receipt.Props,
+  > = $Osdk.Instance<Isco3315Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PropertyConditionReport.Props = keyof PropertyConditionReport.Props,
+    K extends keyof Isco3315Receipt.Props = keyof Isco3315Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PropertyConditionReport extends $ObjectTypeDefinition {
+export interface Isco3315Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PropertyConditionReport';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3315Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PropertyConditionReport.ObjectSet;
-    props: PropertyConditionReport.Props;
-    linksType: PropertyConditionReport.Links;
-    strictProps: PropertyConditionReport.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PropertyConditionReport';
-    description: 'Robot-generated documentation of physical property condition captured during site inspection.';
-    displayName: 'Property Condition Report';
+    objectSet: Isco3315Receipt.ObjectSet;
+    props: Isco3315Receipt.Props;
+    linksType: Isco3315Receipt.Links;
+    strictProps: Isco3315Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3315Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3315.';
+    displayName: 'ISCO-3315 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface PropertyConditionReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessment: $ObjectMetadata.Link<AssessmentRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3315SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface PropertyConditionReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DamageSeverity'
-       */
-      damageSeverity: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface PropertyConditionReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionDate'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'ReceiptId'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhotographCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      photographCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotOperatorId'
+       *   display name: 'RootCid'
        */
-      robotOperatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface PropertyConditionReport extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PropertyConditionReport';
+    rid: 'ri.Isco3315Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PropertyConditionReport = {
+export const Isco3315Receipt = {
   type: 'object',
-  apiName: 'PropertyConditionReport',
+  apiName: 'Isco3315Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PropertyConditionReport',
+    rid: 'ri.Isco3315Receipt',
   },
-} satisfies PropertyConditionReport & { internalDoNotUseMetadata: { rid: string } } as PropertyConditionReport;
+} satisfies Isco3315Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3315Receipt;

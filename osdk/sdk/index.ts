@@ -1,22 +1,16 @@
-export {
-  activateGovernorPolicy,
-  commitAssessmentDecision,
-  escalateForApproval,
-  initiateAssessmentIntake,
-  submitConditionReport,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ApprovalRequest,
-  AssessmentRecord,
-  AuditLedgerEntry,
-  GovernorPolicy,
-  PracticeEngagement,
-  PropertyConditionReport,
+  RepositoryAnchor,
+  Isco3315ConceptNode,
+  Isco3315CrosswalkEdge,
+  Isco3315Receipt,
+  Isco3315SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
